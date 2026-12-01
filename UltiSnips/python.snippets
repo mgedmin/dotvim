@@ -385,7 +385,7 @@ snippet aoc "advent of code" b
 """
 $0
 
-https://adventofcode.com/`!v strftime("%Y")`/day/`!v expand("%:p:h:t")->substitute('^day0*', '', '')``!v expand('%:t') =~ 'part2' ? '#part2' : ''`
+https://adventofcode.com/`!v expand("%:p:h:h:t")->substitute('^[-a-z]*', '', '')`/day/`!v expand("%:p:h:t")->substitute('^day0*', '', '')``!v expand('%:t') =~ 'part2' ? '#part2' : ''`
 """
 
 from __future__ import annotations
