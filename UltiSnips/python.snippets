@@ -397,9 +397,16 @@ import pathlib
 parser = argparse.ArgumentParser()
 parser.add_argument("filename", nargs="?", default="example")
 parser.add_argument("-v", "--verbose", action="store_true")
-args = parser.parse_args()
-input_file = pathlib.Path(args.filename)
-input_lines = input_file.read_text().splitlines()
+
+
+def main() -> None:
+    args = parser.parse_args()
+    input_file = pathlib.Path(args.filename)
+    input_lines = input_file.read_text().splitlines()
+
+
+if __name__ == "__main__":
+    main()
 endsnippet
 
 pre_expand "add_import(snip.buffer, 'dataclasses', 'field')"
