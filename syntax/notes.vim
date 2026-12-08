@@ -16,6 +16,7 @@ syn match Comment "^  *#\( .*\)\=$"
 syn match Quote "^  *|\( .*\)\=$"
 
 syn match Link "\<TOOL-\d\{1,5}\>"
+syn match Link "\<TANTI\=-\d\{1,5}\>"
 syn match Link "\<https://\S\+\>/\="
 
 syn match Checkbox /^- \[ \]/hs=s+2

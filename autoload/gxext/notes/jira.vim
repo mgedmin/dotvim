@@ -2,7 +2,7 @@
 " makes 'gx' on top of TOOL-nnn open the Jira ticket
 
 let g:mg_jira_url = 'https://jira.draeger.com/'
-let g:mg_jira_projects = ['TOOL']
+let g:mg_jira_projects = ['TOOL', 'TANT', 'TANTI']
 
 function s:url(ticket)
   return substitute(g:mg_jira_url, '/\?$', '/browse/', '') .. a:ticket
