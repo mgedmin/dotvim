@@ -357,6 +357,17 @@ def ${1}(${2}):
 endsnippet
 
 
+post_expand "blank_lines_above(snip, 2); blank_lines_below(snip, 0)"
+snippet defmain "the main function" b
+def main() -> None:
+    ${0:pass}
+
+
+if __name__ == "__main__":
+    main()
+endsnippet
+
+
 snippet "@?(pytest.mark.)?param(etrize)?" "@pytest.mark.parametrize" br
 @pytest.mark.parametrize("${1}", [
     ${2},
