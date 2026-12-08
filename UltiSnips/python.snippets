@@ -85,12 +85,26 @@ if tag:
 endsnippet
 
 pre_expand "add_import(snip.buffer, 'argparse')"
+context "snip.line"
 snippet argparse "Argparse-based command-line parsing" !b
 parser = argparse.ArgumentParser(description="${1}")
 parser.add_argument("--version", action="version",
                     version="%(prog)s version " + __version__)
 parser.add_argument("-v", "--verbose", action="store_true")
-args = parser.parse_args()
+`!p
+indent = len(snip.buffer[context]) - len(snip.buffer[context].lstrip())
+if indent > 0:
+    # don't call parse_args() when the parser is defined at module scope
+    # my current custom is to write scripts that look like this:
+    #
+    # parser = argparse.ArgumentParser()
+    # parser.add_argument(...)
+    #
+    # def main():
+    #    args = parser.parse_args()
+    #
+    snip.rv = 'args = parser.parse_args()'
+`
 endsnippet
 
 snippet version "Argparse-based command-line parsing for --version" !b
