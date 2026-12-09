@@ -439,6 +439,11 @@ if __name__ == "__main__":
     main()
 endsnippet
 
+pre_expand "add_import(snip.buffer, 'dataclasses', 'dataclass')"
+snippet "@?dataclass" "@dataclass" br
+@dataclass
+endsnippet
+
 pre_expand "add_import(snip.buffer, 'dataclasses', 'field')"
 snippet field "dataclasses.field()"
 field(default_factory=$1)$0
