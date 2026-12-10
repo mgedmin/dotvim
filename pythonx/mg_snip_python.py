@@ -9,7 +9,7 @@ def add_import(buffer, module, name=''):
             if (
                 'import' in words
                 and module in words
-                and (not name or name in words)
+                and (not name or name in words or f'{name},' in words)
             ):
                 return
         if line == "" and not in_docstring:

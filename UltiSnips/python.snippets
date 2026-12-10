@@ -442,6 +442,16 @@ endsnippet
 pre_expand "add_import(snip.buffer, 'dataclasses', 'dataclass')"
 snippet "@?dataclass" "@dataclass" br
 @dataclass
+class ${1:ClassName}:
+    ${0}
+
+endsnippet
+
+pre_expand "add_import(snip.buffer, 'enum')"
+snippet enum "enum class" b
+class ${1:ClassName}(enum.${2:Enum}):
+    ${0}
+
 endsnippet
 
 pre_expand "add_import(snip.buffer, 'dataclasses', 'field')"
