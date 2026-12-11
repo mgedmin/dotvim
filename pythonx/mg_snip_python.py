@@ -23,3 +23,5 @@ def add_import(buffer, module, name=''):
                     buffer[lineno:lineno] = [f'import {module}']
                 # TODO: ALEFix isort
                 return
+        else:
+            n_blanks = 0
